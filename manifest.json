@@ -1,0 +1,22 @@
+{
+  "name": "Apex Capital Partners",
+  "short_name": "Apex",
+  "description": "Premier Investment Banking and Strategic Advisory",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1a365d",
+  "theme_color": "#1a365d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/1a365d/ffffff?text=Apex",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/1a365d/ffffff?text=Apex",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

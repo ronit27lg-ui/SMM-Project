@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deal Sourcing - Apex Capital Partners</title>
+    <style>
+        :root {
+            --navy: #1a365d;
+            --blue: #2b6cb0;
+            --light-blue: #bee3f8;
+            --white: #FFFFFF;
+            --gray: #4a5568;
+            --light-gray: #f7fafc;
+            --gold: #d69e2e;
+            --glass: rgba(255,255,255,0.12);
+            --glass-border: rgba(255,255,255,0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            color: var(--navy);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* FIXED Navigation - Proper Height */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(43,108,176,0.1);
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            height: 70px; /* Fixed height */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+
+        nav a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--gray);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--navy);
+            background: rgba(43,108,176,0.08);
+        }
+
+        .cta-nav {
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: var(--white) !important;
+            padding: 0.6rem 1.8rem !important;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 16px rgba(43,108,176,0.3);
+        }
+
+        /* Compact Breadcrumbs */
+        .breadcrumbs {
+            padding: 1rem 5% 0.5rem;
+            background: rgba(248,250,252,0.8);
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 70px; /* Offset for fixed nav */
+        }
+
+        .breadcrumb-link {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* FIXED Hero - Proper Top Padding */
+        .hero {
+            min-height: 100vh;
+            padding-top: 120px; /* FIXED: Space for nav + breathing room */
+            padding-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--navy), var(--blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding-top: 1rem; /* Extra top padding for safety */
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        /* Professional Email Signup */
+        .email-signup {
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 520px;
+            margin: 0 auto 2rem;
+            box-shadow: 0 12px 40px rgba(43,108,176,0.12);
+        }
+
+        .email-signup-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--navy);
+        }
+
+        .email-signup-subtitle {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(43,108,176,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.95);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .email-input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(43,108,176,0.1);
+        }
+
+        .email-submit {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 24px rgba(43,108,176,0.3);
+            white-space: nowrap;
+        }
+
+        .email-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(43,108,176,0.4);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--blue), var(--navy));
+            color: var(--white);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(43,108,176,0.3);
+        }
+
+        /* Rest of styles unchanged */
+        .content-section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--navy), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--gray);
+        }
+
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 5rem;
+        }
+
+        .grid-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--gold));
+            transition: left 0.5s ease;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--blue);
+            box-shadow: 0 20px 48px rgba(43,108,176,0.2);
+        }
+
+        .grid-card:hover::before { left: 0; }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .stat-label { 
+            font-size: 1rem; 
+            color: var(--gray); 
+            font-weight: 500; 
+            text-align: center; 
+        }
+
+        .team-photo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), var(--gold));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .team-name { 
+            font-size: 1.3rem; 
+            font-weight: 700; 
+            margin-bottom: 0.4rem; 
+            color: var(--navy); 
+            text-align: center; 
+        }
+
+        .team-title { 
+            font-size: 1rem; 
+            color: var(--blue); 
+            font-weight: 600; 
+            text-align: center; 
+            margin-bottom: 0.8rem; 
+        }
+
+        .team-deals { 
+            font-size: 0.9rem; 
+            color: var(--gray); 
+            text-align: center; 
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 600px;
+            max-height: 85vh;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.35);
+            transform: scale(0.9);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow-y: auto;
+        }
+
+        .modal.active .modal-content { transform: scale(1); }
+
+        .modal-close {
+            position: absolute;
+            top: 1.2rem; right: 1.2rem;
+            font-size: 1.8rem; color: var(--gray);
+            cursor: pointer;
+        }
+
+        .modal-close:hover { color: var(--navy); transform: rotate(90deg); }
+
+        .modal-title { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            margin-bottom: 0.8rem; 
+            color: var(--navy); 
+        }
+
+        .modal-subtitle { 
+            font-size: 1.1rem; 
+            color: var(--blue); 
+            margin-bottom: 1.8rem; 
+            font-weight: 600; 
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: var(--light-blue);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .content-section { padding: 4rem 2rem; }
+            .section-title { font-size: 2.2rem; }
+            .grid-section { grid-template-columns: 1fr; gap: 1.5rem; }
+            .email-form { flex-direction: column; }
+            .email-submit { width: 100%; }
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { padding-top: 100px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Breadcrumbs positioned AFTER nav offset -->
+    <div class="breadcrumbs">
+        <a href="/" class="breadcrumb-link">Apex Capital Partners</a> 
+        <span>→</span> 
+        <span>Deal Sourcing</span>
+    </div>
+
+    <nav>
+        <a href="/" class="logo">Apex Capital Partners</a>
+        <div class="nav-links">
+            <a href="#about">Pipeline</a>
+            <a href="#team">Team</a>
+            <a href="#sourcing">Sourcing</a>
+            <a href="#contact" class="cta-nav">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <h1 class="hero-title">Proprietary Deal Sourcing</h1>
+        <p class="hero-subtitle">187 proprietary deals sourced. $2.1B pipeline generated. 42% C-suite response rates.</p>
+        
+        <div class="email-signup">
+            <h3 class="email-signup-title">Exclusive Deal Alerts</h3>
+            <p class="email-signup-subtitle">Join 2,500+ executives for proprietary M&A opportunities.</p>
+            <form class="email-form" id="signup-form">
+                <input type="email" class="email-input" placeholder="your.email@company.com" required>
+                <button type="submit" class="email-submit">Sign Up Free</button>
+            </form>
+        </div>
+
+        <a href="#about" class="cta-btn">View Results</a>
+    </section>
+
+    <section id="about" class="content-section">
+        <h2 class="section-title">Sourcing Results</h2>
+        <div class="grid-section">
+            <div class="grid-card">
+                <div class="stat-number">187</div>
+                <div class="stat-label">Proprietary Deals</div>
+            </div>
+            <div class="grid-card">
+                <div class="stat-number">$2.1B</div>
+                <div class="stat-label">Pipeline Value</div>
+            </div>
+            <div class="grid-card">
+                <div class="stat-number">42%</div>
+                <div class="stat-label">Response Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="content-section">
+        <h2 class="section-title">Sourcing Team</h2>
+        <p class="section-subtitle">Leadership behind $50B+ transactions.</p>
+        <div class="grid-section">
+            <div class="grid-card" data-modal="team1">
+                <div class="team-photo">JM</div>
+                <div class="team-name">James McAllister</div>
+                <div class="team-title">Managing Partner</div>
+                <div class="team-deals">Sourced Disney-Fox ($71B)</div>
+            </div>
+            <div class="grid-card" data-modal="team2">
+                <div class="team-photo">BC</div>
+                <div class="team-name">Bradley Crawford</div>
+                <div class="team-title">Managing Director</div>
+                <div class="team-deals">Sourced Tata-JLR ($2.3B)</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="team1" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">James McAllister</h2>
+            <div class="modal-subtitle">Managing Partner</div>
+            <p><strong>Key Deals:</strong> Disney-Fox ($71B), Facebook-WhatsApp ($19B). 127 proprietary deals sourced.</p>
+        </div>
+    </div>
+
+    <div id="team2" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 class="modal-title">Bradley Crawford</h2>
+            <div class="modal-subtitle">Managing Director</div>
+            <p><strong>Key Deals:</strong> Tata-JLR ($2.3B), Health Essentials ($6.5B). Cross-border specialist.</p>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <h3>Apex Capital Partners</h3>
+                <p class="about-text">Global investment bank executing $50B+ transactions for Fortune 500s and PE firms. New York • London • Hong Kong.</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <div class="contact-details">
+                    <div class="contact-item"><span>📍</span>123 Wall Street, NY 10005</div>
+                    <div class="contact-item"><span>📞</span><a href="tel:+12125550123">+1 (212) 555-0123</a></div>
+                    <div class="contact-item"><span>✉️</span><a href="mailto:info@apexcapital.com">info@apexcapital.com</a></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 Apex Capital Partners. All rights reserved.</div>
+    </footer>
+
+    <script>
+        // Email signup
+        document.getElementById('signup-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('.email-submit');
+            btn.textContent = '✅ Success!';
+            btn.style.background = 'linear-gradient(135deg, var(--gold), var(--blue))';
+            setTimeout(() => {
+                alert('🎉 Welcome to Apex Capital deal alerts!\nFirst briefing within 24 hours.');
+                this.reset();
+                btn.textContent = 'Sign Up Free';
+                btn.style.background = 'linear-gradient(135deg, var(--blue), var(--navy))';
+            }, 1500);
+        });
+
+        // Modals
+        document.querySelectorAll('.grid-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const modalId = card.dataset.modal;
+                if (modalId) document.getElementById(modalId).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.modal-close, .modal').forEach(el => {
+            el.addEventListener('click', e => {
+                if (e.target.classList.contains('modal-close') || e.target.classList.contains('modal')) {
+                    document.querySelectorAll('.modal').forEach(modal => modal.classList.remove('active'));
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({behavior: 'smooth'});
+            });
+        });
+    </script>
+</body>
+</html>

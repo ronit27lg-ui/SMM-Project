@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Capital Partners | NYC Investment Banking</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #121212;
+            --accent: #c5a059; /* Gold */
+            --text: #ffffff;
+            --dim-text: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --nav-height: 85px;
+            --trust-height: 40px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-top: calc(var(--nav-height) + var(--trust-height));
+            overflow-x: hidden;
+        }
+
+        /* --- TRUST BAR --- */
+        .trust-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: var(--trust-height);
+            background: #000;
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: center; align-items: center;
+            gap: 2.5rem; z-index: 3000;
+        }
+        .trust-item { 
+            font-size: 0.65rem; color: var(--accent); font-weight: 700; 
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: var(--trust-height); left: 0; width: 100%;
+            height: var(--nav-height);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            z-index: 2000;
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        nav:hover { height: 320px; background: rgba(10, 10, 10, 0.98); }
+
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .nav-top-row {
+            height: var(--nav-height);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 1.4rem;
+            color: #fff; text-decoration: none; letter-spacing: 1px;
+        }
+
+        .primary-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .primary-links a {
+            text-decoration: none; color: #fff; font-size: 0.75rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+        }
+
+        /* THE STANDOUT PORTAL BUTTON */
+        .nav-portal-btn {
+            background: linear-gradient(135deg, #c5a059 0%, #ecd4a3 50%, #c5a059 100%) !important;
+            color: #000 !important;
+            padding: 10px 22px !important;
+            border-radius: 2px;
+            font-weight: 800 !important;
+            letter-spacing: 1.5px !important;
+            border: none !important;
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+            position: relative;
+            transition: all 0.3s ease !important;
+            animation: goldPulse 2s infinite;
+        }
+
+       
+
+@keyframes lightSweep {
+    0% { left: -150%; }
+    20% { left: 120%; } /* The swipe happens in the first 20% of the time */
+    100% { left: 120%; } /* Then it stays hidden for the rest of the loop */
+}
+
+        .nav-portal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.5);
+            /* Keeps the gold color on hover instead of turning white */
+            background: linear-gradient(135deg, #ecd4a3 0%, #c5a059 100%) !important;}
+        
+        .nav-portal-btn:hover::after { left: 120%; }
+
+        @keyframes goldPulse {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        /* HIDDEN DROPDOWN CONTENT */
+        .glass-panel {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            padding: 40px 0; border-top: 1px solid var(--border);
+            opacity: 0; transition: 0.4s ease 0.1s;
+        }
+        nav:hover .glass-panel { opacity: 1; }
+
+        .panel-col h4 { color: var(--accent); font-size: 0.65rem; text-transform: uppercase; margin-bottom: 20px; }
+        .panel-col ul { list-style: none; }
+        .panel-col a { text-decoration: none; color: var(--dim-text); font-size: 0.9rem; transition: 0.3s; }
+        .panel-col a:hover { color: #fff; padding-left: 8px; }
+
+        /* --- HERO --- */
+        .hero {
+    height: 85vh; 
+    position: relative;
+    display: flex; 
+    align-items: center; 
+    padding: 0 8%; 
+    /* Remove overflow: hidden; if you want the video to be visible globally, 
+       or keep it if you only want the video seen through this "window" */
+}
+        .hero-video { 
+    position: fixed; /* Changed from absolute */
+    top: 0;
+    left: 0;
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    opacity: 0.3; 
+    z-index: -1; /* Move to the very back */
+    pointer-events: none; /* Ensures the video doesn't intercept clicks */
+}
+        .hero-overlay { 
+    position: absolute; 
+    inset: 0; 
+   
+    z-index: 2; 
+}
+        .hero-content { 
+    position: relative; 
+    z-index: 3; 
+    max-width: 800px; 
+}
+        .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero-subtitle { color: var(--dim-text); font-size: 1.15rem; border-left: 2px solid var(--accent); padding-left: 20px; margin-bottom: 2.5rem; }
+
+        .cta-gold {
+            display: inline-block; padding: 18px 45px; background: var(--accent);
+            color: #000; text-decoration: none; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* --- CONTENT SECTIONS --- */
+        .section { padding: 8rem 5%; max-width: 1400px; margin: 0 auto; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 4rem; }
+
+        #historical-graph { 
+            width: 100%; height: 600px; background: var(--surface); 
+            border: 1px solid var(--border); padding: 2rem; border-radius: 8px; 
+        }
+
+        .grid-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; }
+        .grid-card { padding: 3rem; background: var(--surface); border: 1px solid var(--border); transition: 0.4s; }
+        .grid-card:hover { border-color: var(--accent); }
+        .grid-card h3 { font-family: 'Playfair Display', serif; color: var(--accent); margin-bottom: 1rem; }
+
+        .employee-photo {
+            width: 80px; height: 80px; background: var(--accent); color: #000;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; border-radius: 50%; margin-bottom: 1.5rem;
+        }
+
+        footer { padding: 6rem 5%; border-top: 1px solid var(--border); background: #050505; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="trust-bar">
+        <div class="trust-item"><i class="fas fa-chart-line"></i> $950M Assets Under Management</div>
+        <div class="trust-item"><i class="fas fa-users"></i> 50+ Global Transactions</div>
+        <div class="trust-item"><i class="fas fa-award"></i> 25 Years Experience</div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-top-row">
+                <a href="index.html" class="logo">Apex Capital Partners</a>
+                <ul class="primary-links">
+                    <li><a href="#services">M&A Services</a></li>
+                    <li><a href="#history">Performance</a></li>
+                    <li><a href="associate.html">Join The Team</a></li>
+                    <li>
+                        <a href="signin.html" class="nav-portal-btn">
+                            <i class="fas fa-lock" style="font-size: 0.6rem; margin-right: 5px;"></i>
+                            Client Portal
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="glass-panel">
+                <div class="panel-col">
+                    <h4>Market Intelligence</h4>
+                    <ul>
+                        <li><a href="insights.html">Strategic Insights</a></li>
+                        <li><a href="videos.html">Video Library</a></li>
+                    </ul>
+                </div>
+                <div class="panel-col">
+                    <h4>Global Access</h4>
+                    <ul>
+                        <li><a href="deal-sourcing.html">Email Alerts</a></li>
+                        <li><a href="social-shop.html">Social Shop</a></li>
+                    </ul>
+                </div>
+                <div class="panel-col">
+                    <h4>The Firm</h4>
+                    <ul>
+                        <li><a href="#team">Leadership Team</a></li>
+                        <li><a href="affiliate.html">Affiliate Partners</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="assets/finance-hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Premier New York <br><span style="color: var(--accent)">Investment Banking.</span></h1>
+            <p class="hero-subtitle">Expert M&A advisory, capital raising solutions, and strategic advisory for global corporations.</p>
+            <a href="#contact" class="cta-gold">Schedule Consultation</a>
+        </div>
+    </section>
+
+    <section id="history" class="section">
+        <h2 class="section-title">Institutional Growth Performance</h2>
+        <div id="historical-graph"></div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Institutional Services</h2>
+        <div class="grid-section">
+            <div class="grid-card">
+                <h3>M&A Advisory</h3>
+                <p>Buy-side and sell-side M&A advisory for complex cross-border transactions from leading New York investment bankers.</p>
+            </div>
+            <div class="grid-card">
+                <h3>Capital Raising</h3>
+                <p>Equity financing and debt capital markets supporting strategic recapitalization for growth companies.</p>
+            </div>
+            <div class="grid-card">
+                <h3>Strategic Advisory</h3>
+                <p>Board-level strategic advisory on valuation, corporate transformation, and capital structure optimization.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="section">
+        <h2 class="section-title">Leadership Team</h2>
+        <div class="grid-section">
+            <div class="grid-card">
+                <div class="employee-photo">JM</div>
+                <h3>James McAllister</h3>
+                <p>Managing Partner<br>25+ years in global M&A advisory.</p>
+            </div>
+            <div class="grid-card">
+                <div class="employee-photo">SC</div>
+                <h3>Sarah Collins</h3>
+                <p>Managing Director<br>Specialist in cross-border divestitures.</p>
+            </div>
+            <div class="grid-card">
+                <div class="employee-photo">DL</div>
+                <h3>David Lin</h3>
+                <p>Director<br>Lead for equity financing & assets.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="nav-container">
+            <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem; text-align: left;">
+                
+                <div class="footer-section">
+                    <h3 class="logo" style="margin-bottom: 1.5rem; display: block;">About Apex Capital</h3>
+                    <p style="color: var(--dim-text); font-size: 0.9rem; line-height: 1.8;">
+                        Founded on the principles of precision and integrity, Apex Capital Partners provides bespoke M&A advisory and capital solutions. From our headquarters in New York, we navigate complex global markets to deliver institutional-grade results for the world’s most ambitious corporations.
+                    </p>
+                    <div class="socials" style="display: flex; gap: 15px; margin-top: 1.5rem;">
+                        <a href="#" style="color: var(--accent); border: 1px solid var(--border); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 4px; transition: 0.3s;">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" style="color: var(--accent); border: 1px solid var(--border); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 4px; transition: 0.3s;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" style="color: var(--accent); border: 1px solid var(--border); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; text-decoration: none; border-radius: 4px; transition: 0.3s;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 style="color: var(--accent); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Inquiries</h4>
+                    <p style="color: var(--text); font-weight: 600;">Global Headquarters</p>
+                    <p style="color: var(--dim-text); font-size: 0.9rem;">123 Wall Street<br>New York, NY 10005</p>
+                    <p style="color: var(--accent); margin-top: 1rem; font-weight: 600;">+1 (212) 555-0123</p>
+                    <p style="color: var(--dim-text); font-size: 0.9rem;">office@apex.partners</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4 style="color: var(--accent); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Core Mandates</h4>
+                    <ul style="list-style: none; color: var(--dim-text); font-size: 0.9rem; line-height: 2;">
+                        <li>Sell-Side M&A</li>
+                        <li>Capital Structure Advisory</li>
+                        <li>Private Equity Placement</li>
+                        <li>Valuation Services</li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div style="margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--border); color: #333; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px;">
+                © 2026 Apex Capital Partners. All rights reserved. Member FINRA/SIPC.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function renderGraph() {
+            const dates = ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+            
+            const trace1 = {
+                x: dates, y: [120, 145, 130, 190, 210, 240, 285, 310, 350],
+                name: 'Valuation ($M)', type: 'scatter', mode: 'lines+markers',
+                line: { shape: 'spline', color: '#c5a059', width: 4 }
+            };
+
+            const trace2 = {
+                x: dates, y: [400, 420, 410, 550, 600, 680, 750, 820, 950],
+                name: 'Assets ($M)', type: 'scatter', mode: 'lines+markers',
+                line: { shape: 'spline', color: '#ffffff', width: 2 }
+            };
+
+            const layout = {
+                paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { family: 'Inter', color: '#94a3b8' },
+                xaxis: { gridcolor: '#222' },
+                yaxis: { gridcolor: '#222', side: 'right' },
+                legend: { orientation: 'h', y: -0.2, x: 0.5, xanchor: 'center' }
+            };
+            Plotly.newPlot('historical-graph', [trace1, trace2], layout, {responsive: true});
+        }
+        window.onload = renderGraph;
+    </script>
+</body>
+</html>

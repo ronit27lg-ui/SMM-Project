@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Insights | Apex Capital Partners</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #121212;
+            --accent: #c5a059;
+            --text: #ffffff;
+            --dim-text: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --nav-height: 85px;
+            --trust-height: 40px;
+            --gold-gradient: linear-gradient(135deg, #c5a059 0%, #ecd4a4 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding-top: calc(var(--nav-height) + var(--trust-height));
+        }
+
+        /* --- PROGRESS BAR --- */
+        #progress-container {
+            position: fixed; top: calc(var(--nav-height) + var(--trust-height));
+            left: 0; width: 100%; height: 3px; background: transparent; z-index: 1000;
+        }
+        #progress-bar { height: 100%; background: var(--gold-gradient); width: 0%; transition: 0.1s; }
+
+        /* --- NAVIGATION (Global Sync) --- */
+        .trust-bar {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--trust-height);
+            background: #000; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: center; align-items: center; gap: 2.5rem; z-index: 3000;
+        }
+        .trust-item { font-size: 0.65rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        nav {
+            position: fixed; top: var(--trust-height); left: 0; width: 100%;
+            height: var(--nav-height);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            z-index: 2000;
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+        nav:hover { height: 320px; background: rgba(10, 10, 10, 0.98); }
+
+        .nav-container { max-width: 1400px; margin: 0 auto; padding: 0 5%; }
+        .nav-top-row {
+            height: var(--nav-height);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 1.4rem;
+            color: #fff; text-decoration: none; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .logo img { height: 30px; filter: brightness(0) invert(1); }
+
+        .primary-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+        .primary-links a {
+            text-decoration: none; color: #fff; font-size: 0.75rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+        .primary-links a:hover { color: var(--accent); }
+
+        .nav-portal-btn {
+            background: var(--gold-gradient) !important;
+            color: #000 !important;
+            padding: 10px 22px !important;
+            border-radius: 2px;
+            font-weight: 800 !important;
+            letter-spacing: 1.5px !important;
+        }
+
+        .glass-panel {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            padding: 40px 0; border-top: 1px solid var(--border);
+            opacity: 0; transition: 0.4s ease 0.1s;
+        }
+        nav:hover .glass-panel { opacity: 1; }
+        .panel-col h4 { color: var(--accent); font-size: 0.65rem; text-transform: uppercase; margin-bottom: 20px; }
+        .panel-col ul { list-style: none; }
+        .panel-col a { text-decoration: none; color: var(--dim-text); font-size: 0.9rem; transition: 0.3s; line-height: 2.2; }
+        .panel-col a:hover { color: #fff; padding-left: 8px; }
+
+        /* --- ARTICLE CONTENT --- */
+        .content-wrapper {
+            max-width: 850px;
+            margin: 100px auto;
+            padding: 0 30px;
+        }
+
+        .article-meta {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 50px;
+            color: #fff;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-top: 70px;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-top: 40px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 30px;
+            color: var(--dim-text);
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        strong { color: #fff; font-weight: 600; }
+
+        .highlight-box {
+            background: var(--surface);
+            border-left: 4px solid var(--accent);
+            padding: 40px;
+            margin: 60px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: #fff;
+            position: relative;
+        }
+
+        .highlight-box::after {
+            content: '\f10e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            bottom: 20px; right: 30px;
+            opacity: 0.1; font-size: 3rem;
+        }
+
+        /* --- FOOTER --- */
+        footer { padding: 6rem 5% 4rem; border-top: 1px solid var(--border); background: #050505; margin-top: 100px; }
+        .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; }
+        .footer-brand h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; }
+        .footer-col h4 { color: var(--accent); font-size: 0.7rem; text-transform: uppercase; margin-bottom: 30px; }
+        .footer-col ul { list-style: none; }
+        .footer-col a { text-decoration: none; color: var(--dim-text); font-size: 0.85rem; line-height: 2.8; }
+        .footer-bottom { border-top: 1px solid var(--border); margin-top: 60px; padding-top: 30px; text-align: center; font-size: 0.7rem; color: #444; text-transform: uppercase; }
+
+        @media (max-width: 900px) {
+            h1 { font-size: 2.5rem; }
+            .footer-container { grid-template-columns: 1fr; }
+        }
+		.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a {
+    color: var(--dim-text);
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+}
+    </style>
+</head>
+<body>
+
+    <div class="trust-bar">
+        <div class="trust-item"><i class="fas fa-shield-alt"></i> Institutional Grade</div>
+        <div class="trust-item"><i class="fas fa-chart-line"></i> 2026 Market Forecast</div>
+        <div class="trust-item"><i class="fas fa-globe"></i> Global Reach</div>
+    </div>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-top-row">
+            <a href="index.html" class="logo">
+                <img src="apex-logo.png" alt="A">
+                <span>APEX CAPITAL PARTNERS</span>
+            </a>
+                <ul class="primary-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="summary.html">Summary</a></li>
+                    <li><a href="swot.html">SWOT</a></li>
+                    <li><a href="reputation.html">Trust</a></li>
+                    <li><a href="signin.html" class="nav-portal-btn"><i class="fas fa-lock"></i> Client Portal</a></li>
+                </ul>
+            </div>
+            <div class="glass-panel">
+                <div class="panel-col">
+                    <h4>Intelligence</h4>
+                    <ul>
+                        <li><a href="insights.html">Insights</a></li>
+                        <li><a href="videos.html">Library</a></li>
+                    </ul>
+                </div>
+                <div class="panel-col">
+                    <h4>Access</h4>
+                    <ul>
+                        <li><a href="deal-sourcing.html">Deal Alerts</a></li>
+                        <li><a href="aso.html">Terminal Mobile</a></li>
+                    </ul>
+                </div>
+                <div class="panel-col">
+                    <h4>Corporate</h4>
+                    <ul>
+                        <li><a href="career.html">Careers</a></li>
+                        <li><a href="affiliate.html">Partners</a></li>
+						<li><a href="associate.html">Associate</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="content-wrapper">
+        <span class="article-meta">Q1 2026 • Strategy Briefing</span>
+        <h1>The Future of New York Investment Banking in a Global Economy</h1>
+        
+        <p>In the heart of Manhattan, the landscape of <strong>New York Investment Banking</strong> is undergoing a profound transformation. As markets become more interconnected, the role of a boutique firm has shifted from mere transaction handling to providing deep <strong>market intelligence</strong>.</p>
+
+        <p>At Apex Capital Partners, we believe that staying ahead of the curve requires a blend of traditional Wall Street grit and modern analytical precision. The velocity of information today means that value is no longer just found in data, but in the <strong>interpretation</strong> of that data.</p>
+
+        <h2>Strategic Pathways to Institutional Growth</h2>
+        <p>For mid-market firms and large enterprises alike, achieving <strong>institutional growth</strong> is no longer just about increasing revenue—it is about the smart allocation of resources. The current economic climate demands a sophisticated approach to <strong>capital raising</strong>.</p>
+
+        <div class="highlight-box">
+            "True financial leadership is defined by the ability to see value where others see volatility."
+        </div>
+
+        <h2>The Art of M&A: Sell-Side Advisory</h2>
+        <p>Executing a successful exit requires more than just a buyer; it requires a narrative. Our <strong>sell-side advisory</strong> team focuses on positioning <strong>global corporations</strong> to maximize their valuation before they ever hit the market.</p>
+
+        <h3>Valuation Services & Precision</h3>
+        <p>Accuracy is the bedrock of trust. Our <strong>valuation services</strong> utilize multi-factor modeling to provide a realistic look at a company's worth in today's fluctuating market. We don't just look at the balance sheet; we look at intellectual property, market share, and future scalability.</p>
+
+        <h3>Capital Structure Optimization</h3>
+        <p>One of the most overlooked aspects of corporate health is <strong>capital structure optimization</strong>. By balancing equity and debt effectively, companies can reduce their cost of capital and increase their agility. This is especially critical for <strong>cross-border transactions</strong>.</p>
+
+        <h2>Conclusion</h2>
+        <p>As we look toward the remainder of 2026, navigating this environment requires a partner who understands the nuances of the New York market while maintaining a global perspective. Apex Capital Partners remains committed to being that partner.</p>
+    </article>
+
+    <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h2>APEX<span style="color: var(--accent);">.</span></h2>
+            <p>  Premier New York investment banking and strategic advisory services for global institutional mandates.</p>
+            <div class="social-links" style="margin-top: 25px; margin-left:115px">
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Competencies</h4>
+            <ul>
+                <li><a href="index.html#services">M&A Advisory</a></li>
+                <li><a href="index.html#services">Capital Raising</a></li>
+                <li><a href="swot.html">Strategic Strategy</a></li>
+                <li><a href="summary.html">Valuation Services</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Intelligence</h4>
+            <ul>
+                <li><a href="insights.html">Market Insights</a></li>
+                <li><a href="videos.html">Video Briefings</a></li>
+                <li><a href="deal-sourcing.html">Deal Alerts</a></li>
+                <li><a href="aso.html">Terminal Mobile</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Institutional</h4>
+            <ul>
+                <li><a href="signin.html">Client Portal</a></li>
+                <li><a href="career.html">Careers</a></li>
+                <li><a href="affiliate.html">Partners</a></li>
+                <li><a href="social-shop.html">Social Shop</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Apex Capital Partners. All rights reserved. Member FINRA/SIPC.</p>
+        <p>123 Wall Street, New York, NY 10005</p>
+    </div>
+</footer>
+
+    <script src='https://cdn.jotfor.ms/agent/embedjs/019d18d4b7f971ebac3396706c207769c888/embed.js'></script>
+
+    <script>
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+    </script>
+
+</body>
+</html>
